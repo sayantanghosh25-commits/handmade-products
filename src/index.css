@@ -1,0 +1,768 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #F3EBDD;
+    --bg-secondary: #E7D9C3;
+    --text-primary: #39271F;
+    --text-secondary: #51453D;
+    --accent-terracotta: #A65F4F;
+    --accent-sage: #899477;
+    --border-beige: #D6C6AE;
+    --warm-ivory: #FAF4EA;
+    --kraft-tan: #C5A177;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Lora', Georgia, serif;
+    overflow-x: clip;
+    background-image:
+      radial-gradient(circle at 18% 20%, rgba(166, 95, 79, 0.05) 0%, transparent 45%),
+      radial-gradient(circle at 84% 70%, rgba(137, 148, 119, 0.06) 0%, transparent 48%),
+      radial-gradient(circle at 50% 50%, rgba(231, 217, 195, 0.35) 0%, transparent 72%),
+      radial-gradient(circle, rgba(201, 184, 158, 0.28) 0.5px, transparent 1.6px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-serif {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-body {
+  font-family: 'Lora', Georgia, serif;
+}
+
+.font-ui {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-script,
+.font-handwriting,
+.font-calligraphy {
+  font-family: 'Allura', cursive;
+}
+
+@keyframes calligraphy-write {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.25;
+    transform: translateY(3px);
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes calligraphy-ink-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flourish-draw {
+  0% {
+    stroke-dashoffset: 380;
+    opacity: 0.2;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.88;
+  }
+}
+
+.animate-calligraphy-write {
+  display: inline-block;
+  animation: calligraphy-write 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.animate-calligraphy-ink {
+  animation: calligraphy-ink-fade 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-flourish-draw {
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+  animation: flourish-draw 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+}
+
+/* Subtle archival ink-stamp treatment */
+.vintage-80s-stamp {
+  border: 1px dashed rgba(166, 95, 79, 0.65);
+  box-shadow: inset 0 0 0 2px rgba(243, 235, 221, 0.65), 0 1px 0 rgba(57, 39, 31, 0.1);
+}
+
+@keyframes botanical-settle {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.93);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes botanical-breeze-left {
+  0%, 100% {
+    transform: rotate(-12deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(-8.5deg) translateY(-2px);
+  }
+}
+
+@keyframes botanical-breeze-right {
+  0%, 100% {
+    transform: rotate(-6deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(-2.5deg) translateY(-2.5px);
+  }
+}
+
+@keyframes botanical-breeze-accent {
+  0%, 100% {
+    transform: scaleX(-1) rotate(-14deg) translateY(0px);
+  }
+  50% {
+    transform: scaleX(-1) rotate(-10.5deg) translateY(-2px);
+  }
+}
+
+.animate-botanical-settle {
+  animation: botanical-settle 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.animate-botanical-breeze-left {
+  transform-origin: 48% 92%;
+  animation: botanical-breeze-left 7.5s ease-in-out infinite;
+}
+
+.animate-botanical-breeze-right {
+  transform-origin: 12% 86%;
+  animation: botanical-breeze-right 8.8s ease-in-out 0.6s infinite;
+}
+
+.animate-botanical-breeze-accent {
+  transform-origin: 50% 90%;
+  animation: botanical-breeze-accent 8.2s ease-in-out 1.1s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-calligraphy-write,
+  .animate-calligraphy-ink,
+  .animate-flourish-draw,
+  .animate-botanical-settle,
+  .animate-botanical-breeze-left,
+  .animate-botanical-breeze-right,
+  .animate-botanical-breeze-accent {
+    animation: none;
+    clip-path: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Luxury atelier cotton paper surfaces */
+.handmade-paper-surface {
+  background-color: #F3EBDD;
+  background-image:
+    radial-gradient(circle at 16% 18%, rgba(231, 217, 195, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 86% 80%, rgba(166, 95, 79, 0.06) 0%, transparent 45%),
+    repeating-linear-gradient(108deg, rgba(81, 69, 61, 0.016) 0px, rgba(81, 69, 61, 0.016) 1px, transparent 1px, transparent 10px);
+}
+
+.handmade-linen-surface {
+  background-color: #EFE5D4;
+  background-image:
+    linear-gradient(to right, rgba(81, 69, 61, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(81, 69, 61, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 82% 20%, rgba(231, 217, 195, 0.55) 0%, transparent 52%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+}
+
+.handmade-sage-wash {
+  background-color: #EDE6D6;
+  background-image:
+    radial-gradient(circle at 12% 24%, rgba(137, 148, 119, 0.14) 0%, transparent 46%),
+    radial-gradient(circle at 86% 78%, rgba(166, 95, 79, 0.08) 0%, transparent 48%);
+}
+
+.handmade-rose-wash {
+  background-color: #EDE2D2;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(166, 95, 79, 0.10) 0%, transparent 48%),
+    radial-gradient(circle at 85% 75%, rgba(137, 148, 119, 0.10) 0%, transparent 46%);
+}
+
+/* Art-journal layered backing sheet */
+.journal-folio-sheet {
+  position: relative;
+  background-color: #FAF4EA;
+  border: 1px solid #D6C6AE;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75) inset,
+    0 8px 26px rgba(57, 39, 31, 0.07);
+}
+
+/* Archival Polaroid / Print Mount */
+.polaroid-card {
+  position: relative;
+  z-index: 20;
+  background: #FAF4EA;
+  padding: 10px 10px 22px 10px;
+  box-shadow: 2px 5px 18px rgba(57, 39, 31, 0.10);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid #D6C6AE;
+}
+
+@media (min-width: 640px) {
+  .polaroid-card {
+    padding: 12px 12px 28px 12px;
+  }
+}
+
+.polaroid-card:hover {
+  transform: translateY(-3px) rotate(0.25deg);
+  box-shadow: 4px 10px 26px rgba(57, 39, 31, 0.16);
+}
+
+/* Washi tape effect */
+.washi-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 88px;
+  height: 21px;
+  background-color: rgba(231, 217, 195, 0.78);
+  background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(250, 244, 234, 0.45) 10px, rgba(250, 244, 234, 0.45) 20px);
+  z-index: 10;
+  box-shadow: 0 1px 3px rgba(57, 39, 31, 0.08);
+}
+
+/* Scrapbook note folio */
+.scrapbook-note {
+  position: relative;
+  z-index: 20;
+  background: #FAF4EA;
+  border: 1px dashed rgba(166, 95, 79, 0.65);
+  box-shadow: 3px 4px 16px rgba(57, 39, 31, 0.08);
+  transform: rotate(-0.4deg);
+}
+
+/* Emotional Connected Dotted Path / Divider */
+.emotional-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 3rem 0;
+}
+
+.emotional-connector::before,
+.emotional-connector::after {
+  content: "";
+  flex: 1;
+  max-width: 200px;
+  height: 2px;
+  background-image: radial-gradient(circle, rgba(166, 95, 79, 0.48) 28%, transparent 58%);
+  background-size: 10px 2px;
+  background-repeat: repeat-x;
+  opacity: 0.42;
+}
+
+.connecting-dot {
+  width: 6px;
+  height: 6px;
+  background-color: rgba(166, 95, 79, 0.55);
+  border-radius: 50%;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #E7D9C3;
+}
+::-webkit-scrollbar-thumb {
+  background: #A65F4F;
+  border-radius: 4px;
+}
+
+/* Vintage Scrapbook Paper Backing Textures */
+.scrapbook-paper-base {
+  position: relative;
+  z-index: 20;
+  padding: 10px 10px 14px 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 3px 5px 16px rgba(57, 39, 31, 0.16), inset 0 0 22px rgba(81, 69, 61, 0.12);
+}
+
+@media (min-width: 640px) {
+  .scrapbook-paper-base {
+    padding: 14px 14px 20px 14px;
+  }
+}
+
+.scrapbook-paper-base:hover {
+  transform: translateY(-4px) rotate(0deg) !important;
+  box-shadow: 6px 10px 24px rgba(57, 39, 31, 0.22), inset 0 0 24px rgba(81, 69, 61, 0.16);
+}
+
+.scrapbook-paper-aged {
+  background-color: #E7D9C3;
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(166, 95, 79, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 18% 84%, rgba(81, 69, 61, 0.12) 0%, transparent 48%),
+    linear-gradient(125deg, rgba(243, 235, 221, 0.55) 0%, rgba(214, 198, 174, 0.25) 100%);
+  border: 1px solid #C9B79C;
+}
+
+.scrapbook-paper-sage {
+  background-color: #899477;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(57, 39, 31, 0.16) 100%),
+    radial-gradient(circle at 25% 30%, rgba(243, 235, 221, 0.2) 0%, transparent 50%),
+    repeating-linear-gradient(45deg, rgba(57, 39, 31, 0.03) 0px, rgba(57, 39, 31, 0.03) 2px, transparent 2px, transparent 7px);
+  border: 1px solid #707B60;
+  box-shadow: 3px 5px 16px rgba(57, 39, 31, 0.18), inset 0 0 20px rgba(45, 56, 38, 0.18);
+}
+
+.scrapbook-paper-grid {
+  background-color: #ECE0CB;
+  background-image:
+    radial-gradient(circle at 88% 86%, rgba(166, 95, 79, 0.12) 0%, transparent 42%),
+    linear-gradient(to right, rgba(81, 69, 61, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(81, 69, 61, 0.11) 1px, transparent 1px);
+  background-size: 100% 100%, 14px 14px, 14px 14px;
+  border: 1px solid #C9B79C;
+}
+
+.scrapbook-paper-kraft {
+  background-color: #DFCDB2;
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(243, 235, 221, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 80% 82%, rgba(57, 39, 31, 0.12) 0%, transparent 50%),
+    repeating-linear-gradient(110deg, rgba(57, 39, 31, 0.03) 0px, rgba(57, 39, 31, 0.03) 3px, transparent 3px, transparent 9px);
+  border: 1px solid #C3AF91;
+  box-shadow: 3px 5px 16px rgba(57, 39, 31, 0.18), inset 0 0 22px rgba(81, 69, 61, 0.15);
+}
+
+.masking-tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 56px;
+  height: 16px;
+  background-color: rgba(231, 217, 195, 0.85);
+  border-left: 1px dotted rgba(81, 69, 61, 0.35);
+  border-right: 1px dotted rgba(81, 69, 61, 0.35);
+  box-shadow: 0 1px 4px rgba(57, 39, 31, 0.12);
+  z-index: 30;
+}
+
+@media (min-width: 640px) {
+  .masking-tape {
+    top: -10px;
+    width: 78px;
+    height: 20px;
+  }
+}
+
+/* Curated Ledger / Spiral-Grid Product Sheet */
+.scrapbook-grid-sheet {
+  position: relative;
+  z-index: 20;
+  background-color: #FAF4EA;
+  background-image:
+    radial-gradient(circle at 85% 90%, rgba(231, 217, 195, 0.4) 0%, transparent 45%),
+    linear-gradient(to right, rgba(81, 69, 61, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(81, 69, 61, 0.09) 1px, transparent 1px);
+  background-size: 100% 100%, 14px 14px, 14px 14px;
+  padding: 12px 10px 12px 18px;
+  border: 1px solid #D6C6AE;
+  box-shadow: 2px 4px 14px rgba(57, 39, 31, 0.11), inset 0 0 14px rgba(231, 217, 195, 0.3);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 640px) {
+  .scrapbook-grid-sheet {
+    padding: 15px 13px 16px 22px;
+  }
+}
+
+.scrapbook-grid-sheet::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 4px;
+  width: 8px;
+  background-image: radial-gradient(circle at center, #F3EBDD 2.6px, rgba(81, 69, 61, 0.22) 3.4px, transparent 3.8px);
+  background-size: 8px 14px;
+  background-repeat: repeat-y;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .scrapbook-grid-sheet::before {
+    left: 5px;
+    width: 10px;
+    background-image: radial-gradient(circle at center, #F3EBDD 3.2px, rgba(81, 69, 61, 0.22) 4px, transparent 4.4px);
+    background-size: 10px 15px;
+  }
+}
+
+.scrapbook-grid-sheet:hover {
+  transform: translateY(-2px) rotate(0deg) !important;
+  box-shadow: 4px 10px 24px rgba(57, 39, 31, 0.18), inset 0 0 16px rgba(231, 217, 195, 0.35);
+}
+
+.scrapbook-kraft-mount {
+  position: relative;
+  background-color: #E7D9C3;
+  background-image:
+    radial-gradient(circle at 22% 25%, rgba(243, 235, 221, 0.45) 0%, transparent 50%),
+    radial-gradient(circle at 78% 75%, rgba(81, 69, 61, 0.08) 0%, transparent 55%);
+  padding: 6px;
+  border: 1px solid #C9B79C;
+  box-shadow: 1px 2px 6px rgba(57, 39, 31, 0.12);
+}
+
+@media (min-width: 640px) {
+  .scrapbook-kraft-mount {
+    padding: 8px;
+  }
+}
+
+.catalogue-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(1deg);
+  width: 34px;
+  height: 20px;
+  background-color: rgba(231, 217, 195, 0.88);
+  border-top: 1px solid rgba(81, 69, 61, 0.25);
+  border-bottom: 1px solid rgba(81, 69, 61, 0.25);
+  box-shadow: 0 1px 4px rgba(57, 39, 31, 0.14);
+  z-index: 25;
+}
+
+@keyframes flow-trail {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.journey-flow-dashes {
+  animation: flow-trail 1.8s linear infinite;
+}
+
+@keyframes footprint-walk-step {
+  0% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+  2.8% {
+    opacity: var(--fp-peak, 0.62);
+    transform: scale(1);
+  }
+  9% {
+    opacity: var(--fp-peak, 0.62);
+    transform: scale(1);
+  }
+  34% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.footprint-step-animated {
+  transform-origin: 0 0;
+  animation-name: footprint-walk-step;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-flow-dashes {
+    animation: none;
+  }
+  .footprint-step-animated {
+    animation: none;
+    opacity: var(--fp-peak, 0.42);
+    transform: none;
+  }
+}
+
+/* Heirloom Archival Frame for Hero Showcase */
+.hero-vintage-scrap-frame {
+  position: relative;
+  z-index: 20;
+  padding: 12px 12px 24px 12px;
+  background-color: #E7D9C3;
+  background-image:
+    radial-gradient(circle at 18% 16%, rgba(166, 95, 79, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 86% 84%, rgba(81, 69, 61, 0.16) 0%, transparent 46%),
+    linear-gradient(132deg, rgba(250, 244, 234, 0.65) 0%, rgba(231, 217, 195, 0.35) 55%, rgba(209, 190, 162, 0.4) 100%);
+  border: 1px solid #C6B296;
+  box-shadow:
+    5px 12px 28px rgba(57, 39, 31, 0.20),
+    inset 0 0 28px rgba(81, 69, 61, 0.14);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+@media (min-width: 640px) {
+  .hero-vintage-scrap-frame {
+    padding: 16px 16px 32px 16px;
+  }
+}
+
+.hero-vintage-scrap-frame::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  background-color: #DDD0B9;
+  background-image:
+    linear-gradient(to bottom, rgba(81, 69, 61, 0.10) 1px, transparent 1px),
+    radial-gradient(circle at 15% 85%, rgba(81, 69, 61, 0.14) 0%, transparent 45%);
+  background-size: 100% 18px, 100% 100%;
+  border: 1px solid #C1AE91;
+  box-shadow: 2px 6px 18px rgba(57, 39, 31, 0.16);
+  transform: rotate(-3deg);
+  z-index: -1;
+}
+
+.hero-vintage-scrap-frame:hover {
+  transform: translateY(-3px) rotate(0.75deg);
+  box-shadow:
+    8px 16px 34px rgba(57, 39, 31, 0.25),
+    inset 0 0 32px rgba(81, 69, 61, 0.16);
+}
+
+.hero-scrap-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 90px;
+  height: 23px;
+  background-color: rgba(231, 217, 195, 0.88);
+  border-left: 1px dotted rgba(81, 69, 61, 0.38);
+  border-right: 1px dotted rgba(81, 69, 61, 0.38);
+  box-shadow: 0 2px 5px rgba(57, 39, 31, 0.14);
+  z-index: 30;
+}
+
+@keyframes scene-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: scene-fade-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes video-gentle-enlarge {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes graphic-curtain-fadeout {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  16% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+  65% {
+    opacity: 0.92;
+    transform: translateY(0px) scale(1.015);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px) scale(1.04);
+    visibility: hidden;
+  }
+}
+
+@keyframes graphic-botanical-fadeout {
+  0% {
+    opacity: 0.88;
+    transform: scale(1) translateY(0px);
+  }
+  45% {
+    opacity: 0.65;
+    transform: scale(1.04) translateY(-4px);
+  }
+  100% {
+    opacity: 0.14;
+    transform: scale(1.1) translateY(-10px);
+  }
+}
+
+@keyframes graphic-stroke-fade {
+  0% {
+    stroke-dashoffset: 520;
+    opacity: 0.9;
+  }
+  45% {
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.16;
+  }
+}
+
+.animate-video-enlarge {
+  animation: video-gentle-enlarge 24s linear infinite alternate;
+}
+
+.animate-graphic-fadeout {
+  animation: graphic-curtain-fadeout 4.0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-botanical-fadeout {
+  animation: graphic-botanical-fadeout 6.5s ease-out forwards;
+}
+
+.animate-stroke-fade {
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+  animation: graphic-stroke-fade 5.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fadeIn,
+  .animate-video-enlarge,
+  .animate-graphic-fadeout,
+  .animate-botanical-fadeout,
+  .animate-stroke-fade {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   1980s Vintage Gift-Card Envelope Entrance Ceremony Animations
+   ========================================================================== */
+
+.vintage-80s-tabletop {
+  background-color: #E7D9C3;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(250, 244, 234, 0.72) 0%, rgba(231, 217, 195, 0.55) 45%, rgba(196, 174, 144, 0.78) 100%),
+    repeating-linear-gradient(104deg, rgba(81, 69, 61, 0.022) 0px, rgba(81, 69, 61, 0.022) 1px, transparent 1px, transparent 9px);
+}
+
+.vintage-80s-envelope-paper {
+  background-color: #DFCBB0;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(250, 244, 234, 0.55) 0%, transparent 48%),
+    radial-gradient(circle at 86% 80%, rgba(132, 92, 56, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 12% 85%, rgba(166, 95, 79, 0.10) 0%, transparent 40%),
+    linear-gradient(138deg, #E8D9C1 0%, #D9C3A3 52%, #CCAFA2 100%);
+  box-shadow:
+    0 24px 55px rgba(57, 39, 31, 0.28),
+    0 8px 20px rgba(57, 39, 31, 0.16),
+    inset 0 0 36px rgba(102, 71, 44, 0.18);
+}
+
+.vintage-80s-inner-lining {
+  background-color: #F5ECE0;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(250, 244, 234, 0.85) 0%, rgba(231, 217, 195, 0.5) 100%),
+    repeating-linear-gradient(45deg, rgba(166, 95, 79, 0.03) 0px, rgba(166, 95, 79, 0.03) 2px, transparent 2px, transparent 10px);
+}
+
+.vintage-80s-postmark {
+  border: 1.5px double rgba(81, 69, 61, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(81, 69, 61, 0.15);
+}
+
+.perspective-envelope {
+  perspective: 1500px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+@keyframes mote-float {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) translateX(0px) scale(0.8);
+  }
+  25% {
+    opacity: 0.48;
+  }
+  75% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) translateX(8px) scale(1);
+  }
+}
+
+.animate-mote-float {
+  animation: mote-float 7.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mote-float {
+    animation: none;
+  }
+}
+
+
+
